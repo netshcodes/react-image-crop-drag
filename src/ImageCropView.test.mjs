@@ -128,6 +128,32 @@ test('a pointer drag pans the image and the clamp stops it at the edge', async (
   await unmount();
 });
 
+test('onLoad reports the natural size once the image decodes', async () => {
+  const sizes = [];
+  const { unmount } = await render({ src: 'poster.svg', onLoad: (size) => sizes.push(size) });
+
+  assert.deepEqual(sizes, []);
+
+  await loadImage(900, 1350);
+  assert.deepEqual(sizes, [{ width: 900, height: 1350 }]);
+
+  await unmount();
+});
+
+test('onError reports a failed load instead of only logging it', async () => {
+  const errors = [];
+  const { unmount } = await render({ src: 'missing.svg', onError: (error) => errors.push(error) });
+
+  const failure = new Error('could not decode');
+  await act(async () => {
+    FakeImage.instances.at(-1).onerror(failure);
+  });
+
+  assert.deepEqual(errors, [failure]);
+
+  await unmount();
+});
+
 test('onOffsetChange reports the clamped offset on load and after each drag step', async () => {
   const offsets = [];
   const { container, unmount } = await render({

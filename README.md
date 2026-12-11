@@ -74,6 +74,8 @@ export default function PosterHeader() {
 | `isEditing` | `boolean` | No | `false` | While true, the frame takes pointer and keyboard input. While false, it ignores both and keeps the current position. |
 | `zoom` | `number` | No | `1` | Multiplier applied after the cover scale. |
 | `onOffsetChange` | `(offset: { x: number; y: number }) => void` | No | none | Called with the clamped image offset after every move, zoom, resize, or load, including the initial centred position. |
+| `onLoad` | `(size: { width: number; height: number }) => void` | No | none | Called with the natural size of the image once it decodes. |
+| `onError` | `(error: unknown) => void` | No | none | Called when the image fails to load. When omitted, the error and `src` are logged to the console. |
 
 The component takes no `className`, `style`, `id`, or event props, and it forwards no extra props to the DOM. Wrap it to position it in your layout.
 
@@ -92,7 +94,7 @@ import ImageCropView, { type ImageCropViewProps } from 'react-image-crop-drag';
 - **An axis that fits stays centred.** At a `zoom` below the fit the image no longer covers the frame. It centres on both axes, stops responding to drags, and the frame's grey background shows around it.
 - **Position survives a resize and a zoom.** Changing `zoom`, `containerWidth`, or `containerHeight` keeps the current position instead of recentring, and does not reload the image. Changing `src` loads the new image and centres it.
 - **A drag follows the pointer, a key press eases.** The image tracks the pointer with no transition during a drag, and eases over 100ms after an arrow key press.
-- **A failed load leaves an empty frame.** The component logs the error and the `src` to the console. There is no error callback.
+- **A failed load leaves an empty frame.** `onError` receives the error when you pass it. Otherwise the component logs the error and the `src` to the console.
 - **An image with no intrinsic size takes the frame's shape.** An SVG without `width` and `height` attributes is one case.
 
 ## Accessibility
