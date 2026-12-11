@@ -36,7 +36,10 @@ globalThis.Image = FakeImage;
 
 const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const { default: ImageCropView } = await import('../dist/index.js');
+// dist/index.js is CommonJS, so the namespace default is module.exports,
+// which holds the component under its own `default`.
+const cjs = (await import('../dist/index.js')).default;
+const ImageCropView = cjs.default;
 
 async function render(props) {
   FakeImage.instances.length = 0;
@@ -124,6 +127,32 @@ test('a pointer drag pans the image and the clamp stops it at the edge', async (
     image.dispatchEvent(pointerEvent('pointermove', { clientX: -5000, clientY: 100 }));
   });
   assert.match(image.style.transform, /translate3d\(-800px, 0px, 0px\)/);
+
+  await unmount();
+});
+
+test('onLoad reports the natural size once the image decodes', async () => {
+  const sizes = [];
+  const { unmount } = await render({ src: 'poster.svg', onLoad: (size) => sizes.push(size) });
+
+  assert.deepEqual(sizes, []);
+
+  await loadImage(900, 1350);
+  assert.deepEqual(sizes, [{ width: 900, height: 1350 }]);
+
+  await unmount();
+});
+
+test('onError reports a failed load instead of only logging it', async () => {
+  const errors = [];
+  const { unmount } = await render({ src: 'missing.svg', onError: (error) => errors.push(error) });
+
+  const failure = new Error('could not decode');
+  await act(async () => {
+    FakeImage.instances.at(-1).onerror(failure);
+  });
+
+  assert.deepEqual(errors, [failure]);
 
   await unmount();
 });
