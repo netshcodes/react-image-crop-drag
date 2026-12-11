@@ -33,7 +33,9 @@ const ImageCropView = ({
   containerHeight = 400,
   isEditing = false,
   zoom = 1,
-  onOffsetChange
+  onOffsetChange,
+  onLoad,
+  onError
 }) => {
   const [natural, setNatural] = useState(null);
   // null until the viewer pans, so the image starts centred at any size or zoom.
@@ -41,19 +43,32 @@ const ImageCropView = ({
   const [grab, setGrab] = useState(null);
   const containerRef = useRef(null);
 
+  // The latest callbacks, so a new function identity never re-fires an effect.
+  const callbacks = useRef({ onOffsetChange, onLoad, onError });
+
+  useEffect(() => {
+    callbacks.current = { onOffsetChange, onLoad, onError };
+  });
+
   useEffect(() => {
     let cancelled = false;
     const image = new Image();
 
     image.onload = () => {
       if (cancelled) return;
-      setNatural({ width: image.naturalWidth, height: image.naturalHeight });
+      const size = { width: image.naturalWidth, height: image.naturalHeight };
+      setNatural(size);
       setOffset(null);
+      callbacks.current.onLoad?.(size);
     };
 
     image.onerror = (err) => {
       if (cancelled) return;
-      console.error("ImageCropView: Failed to load image", src, err);
+      if (callbacks.current.onError) {
+        callbacks.current.onError(err);
+      } else {
+        console.error("ImageCropView: Failed to load image", src, err);
+      }
     };
 
     image.src = src;
@@ -75,18 +90,10 @@ const ImageCropView = ({
 
   const moveTo = (x, y) => setOffset(clampToContainer({ x, y }));
 
-  const onOffsetChangeRef = useRef(onOffsetChange);
-
-  // Keep the latest callback so a new function identity never re-reports an
-  // offset that did not move.
-  useEffect(() => {
-    onOffsetChangeRef.current = onOffsetChange;
-  });
-
   // Report the effective offset, which is the clamped one, on every change
   // including the initial centred position.
   useEffect(() => {
-    onOffsetChangeRef.current?.(view);
+    callbacks.current.onOffsetChange?.(view);
   }, [view.x, view.y]);
 
   const handlePointerDown = (e) => {
