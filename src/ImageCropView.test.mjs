@@ -127,3 +127,36 @@ test('a pointer drag pans the image and the clamp stops it at the edge', async (
 
   await unmount();
 });
+
+test('onOffsetChange reports the clamped offset on load and after each drag step', async () => {
+  const offsets = [];
+  const { container, unmount } = await render({
+    src: 'poster.svg',
+    isEditing: true,
+    containerWidth: 800,
+    containerHeight: 400,
+    onOffsetChange: (offset) => offsets.push(offset)
+  });
+
+  // Before the image loads the size is zero, so the offset is the frame centre.
+  assert.deepEqual(offsets.at(-1), { x: 400, y: 200 });
+
+  await loadImage(1600, 400);
+  assert.deepEqual(offsets.at(-1), { x: -400, y: 0 });
+
+  const image = container.querySelector('img');
+  await act(async () => {
+    image.dispatchEvent(pointerEvent('pointerdown', { clientX: 100, clientY: 100 }));
+  });
+  await act(async () => {
+    image.dispatchEvent(pointerEvent('pointermove', { clientX: 180, clientY: 100 }));
+  });
+  assert.deepEqual(offsets.at(-1), { x: -320, y: 0 });
+
+  await act(async () => {
+    image.dispatchEvent(pointerEvent('pointermove', { clientX: -5000, clientY: 100 }));
+  });
+  assert.deepEqual(offsets.at(-1), { x: -800, y: 0 });
+
+  await unmount();
+});
