@@ -67,14 +67,12 @@ const ImageCropView = ({
     [natural, containerWidth, containerHeight, zoom]
   );
 
-  const view = clampOffset(
-    offset ?? centerOffset(size, containerWidth, containerHeight),
-    size,
-    containerWidth,
-    containerHeight
-  );
+  const clampToContainer = (nextOffset) =>
+    clampOffset(nextOffset, size, containerWidth, containerHeight);
 
-  const moveTo = (x, y) => setOffset(clampOffset({ x, y }, size, containerWidth, containerHeight));
+  const view = clampToContainer(offset ?? centerOffset(size, containerWidth, containerHeight));
+
+  const moveTo = (x, y) => setOffset(clampToContainer({ x, y }));
 
   const handlePointerDown = (e) => {
     if (!isEditing) return;
