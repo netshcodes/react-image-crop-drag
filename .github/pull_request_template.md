@@ -1,4 +1,4 @@
-## What this PR solves
+## What this PR is about
 
 <!-- The problem, bug, or gap this PR addresses. Link the issue if there is one (Closes #...). -->
 
