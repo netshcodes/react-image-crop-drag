@@ -2,7 +2,14 @@
 // TypeScript project. Run by `npm run typecheck`, never bundled or published.
 import type * as React from 'react';
 
-import ImageCropView, { ImageCropViewProps, Offset, Size } from './index';
+import ImageCropView, {
+  ImageCropViewProps,
+  Offset,
+  Size,
+  centerOffset,
+  clampOffset,
+  coverSize
+} from './index';
 
 const required: ImageCropViewProps = { src: 'poster.jpg' };
 
@@ -29,3 +36,7 @@ const everything: ImageCropViewProps = {
 
 export const component: React.FC<ImageCropViewProps> = ImageCropView;
 export const props: ImageCropViewProps[] = [required, everything];
+
+const size: Size = coverSize({ width: 1600, height: 400 }, 800, 400, 2);
+const offset: Offset = centerOffset(size, 800, 400);
+export const clamped: Offset = clampOffset(offset, size, 800, 400);

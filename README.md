@@ -81,11 +81,14 @@ The component takes no `className`, `style`, `id`, or event props, and it forwar
 
 ## Exports and types
 
-The package has one default export, the component. The TypeScript declarations also export the props type.
+The package has one default export, the component, plus the geometry helpers it uses internally.
 
 ```tsx
-import ImageCropView, { type ImageCropViewProps } from 'react-image-crop-drag';
+import ImageCropView, { clampOffset, centerOffset, coverSize } from 'react-image-crop-drag';
+import type { ImageCropViewProps, Offset, Size } from 'react-image-crop-drag';
 ```
+
+`coverSize(natural, containerWidth, containerHeight, zoom)` returns the scaled image size. `centerOffset(size, containerWidth, containerHeight)` centres an image in the frame. `clampOffset(offset, size, containerWidth, containerHeight)` keeps an offset legal, so no gap shows at an edge. They are the same functions the component enforces, so a readout or a saved crop can never disagree with it.
 
 ## How the crop behaves
 

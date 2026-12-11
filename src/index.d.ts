@@ -24,3 +24,19 @@ export interface ImageCropViewProps {
 
 declare const ImageCropView: React.FC<ImageCropViewProps>;
 export default ImageCropView;
+
+export function coverSize(
+  natural: Size | null,
+  containerWidth: number,
+  containerHeight: number,
+  zoom?: number
+): Size;
+
+export function centerOffset(size: Size, containerWidth: number, containerHeight: number): Offset;
+
+export function clampOffset(
+  offset: Offset,
+  size: Size,
+  containerWidth: number,
+  containerHeight: number
+): Offset;

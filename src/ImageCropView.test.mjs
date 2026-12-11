@@ -36,7 +36,10 @@ globalThis.Image = FakeImage;
 
 const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');
-const { default: ImageCropView } = await import('../dist/index.js');
+// dist/index.js is CommonJS, so the namespace default is module.exports,
+// which holds the component under its own `default`.
+const cjs = (await import('../dist/index.js')).default;
+const ImageCropView = cjs.default;
 
 async function render(props) {
   FakeImage.instances.length = 0;
