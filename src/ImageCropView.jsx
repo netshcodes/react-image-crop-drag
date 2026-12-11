@@ -78,7 +78,7 @@ const ImageCropView = ({
   };
 
   const handlePointerEnd = (e) => {
-    if (grab && e.pointerId !== grab.pointerId) return;
+    if (!grab || e.pointerId !== grab.pointerId) return;
 
     setGrab(null);
   };
