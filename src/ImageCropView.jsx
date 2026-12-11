@@ -11,6 +11,21 @@ const KEY_DELTAS = new Map([
   ["ArrowRight", { x: KEY_STEP, y: 0 }]
 ]);
 
+const CONTAINER_BASE_STYLE = {
+  overflow: "hidden",
+  position: "relative",
+  backgroundColor: "#f0f0f0"
+};
+
+const IMAGE_BASE_STYLE = {
+  position: "absolute",
+  left: 0,
+  top: 0,
+  userSelect: "none",
+  objectFit: "fill",
+  touchAction: "none"
+};
+
 const ImageCropView = ({
   src,
   alt = "Croppable image",
@@ -100,11 +115,9 @@ const ImageCropView = ({
       tabIndex={isEditing ? 0 : undefined}
       onKeyDown={handleKeyDown}
       style={{
+        ...CONTAINER_BASE_STYLE,
         width: containerWidth,
         height: containerHeight,
-        overflow: "hidden",
-        position: "relative",
-        backgroundColor: "#f0f0f0",
         cursor: isEditing ? (grab ? "grabbing" : "grab") : "default"
       }}
     >
@@ -112,17 +125,12 @@ const ImageCropView = ({
         src={src}
         alt={alt}
         style={{
+          ...IMAGE_BASE_STYLE,
           width: size.width,
           height: size.height,
-          position: "absolute",
-          left: 0,
-          top: 0,
           transform: `translate3d(${view.x}px, ${view.y}px, 0)`,
           transition: grab ? "none" : "transform 0.1s ease",
-          userSelect: "none",
-          objectFit: "fill",
-          pointerEvents: isEditing ? "auto" : "none",
-          touchAction: "none"
+          pointerEvents: isEditing ? "auto" : "none"
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
