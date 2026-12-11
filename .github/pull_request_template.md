@@ -1,22 +1,15 @@
-## Summary
+## What this PR solves
 
-<!-- What does this PR change, and why? -->
+<!-- The problem, bug, or gap this PR addresses. Link the issue if there is one (Closes #...). -->
 
-## Type of change
+## What are the changes
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Refactor (no behavior change)
-- [ ] Documentation
-- [ ] Chore, build, or CI
+<!-- A short list of what changed and why, file or module by module if it helps. -->
 
-## Checklist
+## How to test
 
-- [ ] `npm test` passes (geometry unit tests and the strict typecheck)
-- [ ] `npm run build` succeeds
-- [ ] README or CHANGELOG updated if the API or behavior changed
-- [ ] Commits follow conventional commits
+<!-- Steps a reviewer can follow, plus the checks you ran: npm test, npm run build. -->
 
-## Related issues
+## Screenshots
 
-<!-- Closes #... -->
+<!-- Before and after for anything visual. Delete this section if the change has no UI impact. -->
