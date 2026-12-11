@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.0] - 2026-12-11
+
+### Added
+
+- **`onOffsetChange` reports the crop position.** It receives the clamped `{ x, y }` offset after every change: the initial centred position, an image load, a drag, an arrow key, a `zoom` change, and a frame resize. The callback is held in a ref, so a new function identity never re-reports an offset that did not move.
+- **`onLoad` reports the natural size** of the image once it decodes, so consumers no longer have to decode the source themselves to learn it.
+- **`onError` reports a failed load.** When it is omitted, the component keeps logging the error and the `src` to the console.
+- **The geometry helpers are exported.** `coverSize`, `centerOffset`, and `clampOffset` are named exports, with the `Size` and `Offset` types. They are the same functions the component enforces, so a readout or a saved crop can never disagree with it.
+- **The component has test coverage.** A jsdom harness renders the built bundle, drives pointer drags, and fakes image loads. `npm test` now builds before running, so tests exercise the artifact consumers install.
+
+### Changed
+
+- **The internals were simplified without behavior change.** Pointer handlers return early, static styles are hoisted, offset clamping funnels through one helper, and `clampAxis` is a private detail of `clampOffset`.
+
 ## [1.3.1] - 2026-11-24
 
 Documentation only. The published bundle is byte for byte the 1.3.0 bundle.
