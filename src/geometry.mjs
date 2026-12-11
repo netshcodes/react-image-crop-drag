@@ -23,7 +23,7 @@ export function coverSize(natural, containerWidth, containerHeight, zoom = 1) {
   return { width: size.width * zoom, height: size.height * zoom };
 }
 
-// Always returns a legal offset, so callers never have to clamp the result.
+// The centred offset is already legal, but clampOffset stays the authority.
 export function centerOffset(size, containerWidth, containerHeight) {
   return {
     x: (containerWidth - size.width) / 2,
@@ -31,12 +31,12 @@ export function centerOffset(size, containerWidth, containerHeight) {
   };
 }
 
-export function clampAxis(offset, container, image) {
-  if (image <= container) {
-    return (container - image) / 2;
+function clampAxis(offset, containerSize, imageSize) {
+  if (imageSize <= containerSize) {
+    return (containerSize - imageSize) / 2;
   }
 
-  return Math.min(0, Math.max(container - image, offset));
+  return Math.min(0, Math.max(containerSize - imageSize, offset));
 }
 
 export function clampOffset(offset, size, containerWidth, containerHeight) {
