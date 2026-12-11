@@ -19,7 +19,7 @@
   "scripts": {
     "build": "rollup -c",
     "typecheck": "tsc --noEmit --strict --target es2020 --moduleResolution node --esModuleInterop src/types.check.ts",
-    "test": "node --test && npm run typecheck",
+    "test": "npm run build && node --test && npm run typecheck",
     "prepare": "npm run build",
     "prepublishOnly": "npm test"
   },
@@ -34,6 +34,7 @@
     "@rollup/plugin-commonjs": "^25.0.7",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@types/react": "^18.2.0",
+    "jsdom": "^31.2.0",
     "rollup": "^2.79.1",
     "typescript": "^5.0.0"
   },

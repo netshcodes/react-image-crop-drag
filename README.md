@@ -14,6 +14,7 @@ It positions an image for display. It does not produce a cropped image file. See
 - Mouse, touch, and pen go through the same pointer handlers.
 - Arrow keys move the image 20px per press while the frame has focus.
 - A `zoom` multiplier on top of the cover scale.
+- Reports the clamped offset through `onOffsetChange`, so you can persist or display the crop position.
 - No runtime dependencies beyond React. CommonJS build, ES module build, and TypeScript declarations.
 
 ## Install
@@ -72,6 +73,7 @@ export default function PosterHeader() {
 | `containerHeight` | `number` | No | `400` | Frame height in pixels. |
 | `isEditing` | `boolean` | No | `false` | While true, the frame takes pointer and keyboard input. While false, it ignores both and keeps the current position. |
 | `zoom` | `number` | No | `1` | Multiplier applied after the cover scale. |
+| `onOffsetChange` | `(offset: { x: number; y: number }) => void` | No | none | Called with the clamped image offset after every move, zoom, resize, or load, including the initial centred position. |
 
 The component takes no `className`, `style`, `id`, or event props, and it forwards no extra props to the DOM. Wrap it to position it in your layout.
 
@@ -105,7 +107,7 @@ While `isEditing` is false the frame drops those attributes and leaves the tab o
 
 ## Limitations
 
-- **No way to read the position.** The component owns the offset and exposes no callback, so you cannot persist a crop or restore one. Treat the result as a display, not as saved state.
+- **No way to restore a position.** `onOffsetChange` reports the offset, but the component has no controlled `offset` prop, so you can display or persist a crop but not set one back.
 - **No output image.** The frame crops by hiding overflow. Nothing is drawn to a canvas and no file is produced.
 - **`zoom` is yours to drive.** The component has no pinch gesture and no wheel handler. It reads the prop.
 - **Pixel sizes only.** `containerWidth` and `containerHeight` are numbers in pixels. For a responsive frame, measure the parent yourself and pass the result.

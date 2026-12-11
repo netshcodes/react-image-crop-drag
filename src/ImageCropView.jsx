@@ -32,7 +32,8 @@ const ImageCropView = ({
   containerWidth = 800,
   containerHeight = 400,
   isEditing = false,
-  zoom = 1
+  zoom = 1,
+  onOffsetChange
 }) => {
   const [natural, setNatural] = useState(null);
   // null until the viewer pans, so the image starts centred at any size or zoom.
@@ -73,6 +74,20 @@ const ImageCropView = ({
   const view = clampToContainer(offset ?? centerOffset(size, containerWidth, containerHeight));
 
   const moveTo = (x, y) => setOffset(clampToContainer({ x, y }));
+
+  const onOffsetChangeRef = useRef(onOffsetChange);
+
+  // Keep the latest callback so a new function identity never re-reports an
+  // offset that did not move.
+  useEffect(() => {
+    onOffsetChangeRef.current = onOffsetChange;
+  });
+
+  // Report the effective offset, which is the clamped one, on every change
+  // including the initial centred position.
+  useEffect(() => {
+    onOffsetChangeRef.current?.(view);
+  }, [view.x, view.y]);
 
   const handlePointerDown = (e) => {
     if (!isEditing) return;
